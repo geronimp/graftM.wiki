@@ -1,7 +1,7 @@
 #graft
 graftM graft is the standard analysis pipeline
 ##Inputs
-Inputs may be provided as in fasta (.fa) or fastq, gzipped (.fq.gz). Sequences protein or nucleotide sequence may be provided. Multiple datasets may be used in one run, just comma separate the files as follows:
+Inputs may be provided as in fasta (.fa) or fastq, gzipped (.fq.gz). Protein or nucleotide sequence may be provided. Multiple datasets may be used in one run, just comma separate the files as follows:
     
     $ GraftM graft --forward reads1.fa,reads2.fa --graftM_package mcrA.gpkg 
 
@@ -9,11 +9,11 @@ Inputs may be provided as in fasta (.fa) or fastq, gzipped (.fq.gz). Sequences p
 ###--forward
 The reads you wish to run through GraftM, either in fasta (.fa) or fastq, gzipped format (.fq.gz). If you would like to run multiple samples at once, GraftM can handle this. Just provide it with a comma separated list of the file names, with no spaces.
 ###--reverse
-If your data are paired end, you may wish to provide the reverse reads. If you are running more than one dataset through, ensure that the order of the files matches that which was provided for the --forward flag.
+If your data are paired end, you may wish to provide the reverse reads. If you are running more than one dataset through, please ensure that _the order of the files passed to the --forward and --reverse flags is preserved_.
 ###--eval
-Here you can specify the evalue cutoff for the hmmsearch if the default cutoff (1e-05) is not sufficient.
+Here you can specify the evalue cutoff for the hmmsearch if you would like to use a cutoff different to the default (1e-05) or the trusted cutoff (TC) within the HMM.
 ###--threads
-Here you can specify the number of threads used. 
+Here you can specify the number of threads used. **note** - The number of threads will be multiplied by the number of search HMMs within the GraftM package (e.g. in the case of ssu.gpkg which contains HMMs for Eukaryotes, Bacteria, and Archaea if you provide 5 cpus, 5 * 3 = 15 cpus used in the search step)
 ###--placements_cutoff
 This flag allows you to change the likelihood cutoff for phylogenetic placement of reads (0 – 1). It should be mentioned that while using a likelihood cutoff below the default (0.75) may yield more resolved taxonomic placement, too much confidence should not be placed in these results.
 ###--graftm_package
