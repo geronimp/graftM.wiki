@@ -36,37 +36,31 @@ Return the version of the GraftM you are using.
 ##Outputs
 The output of GraftM will be a main directory containing sub-directories named after the input file (e.g. results from a file named my_reads.fq.gz will be placed in a sub-directory named my_reads). Unless a name was specified with --output_directory flag, this main directory will be named GraftM_proc. The contents of this main directory will be:
 
-*my_reads_krona.html
-A krona plot (Ondov et al. 2011) providing a graphic presentation of your community structure, as determined by GraftM with the marker gene used. 
+* **command_log.txt** This will contain a record of all the commands run by GraftM on the command line.
 
-*basic_stats.txt
-A table with basic run statistics, such as a breakdown of the runtime for each step in GraftM, total number of reads detected and extent of 18S contamination detected. If anything would be useful to you to add to this table, please request it via the GitHub page (https://github.com/geronimp/graftM) 
+* **krona.html** A krona plot (Ondov et al. 2011) providing a graphic presentation of your community structure, as determined by GraftM with the marker gene used. 
 
+* **basic_stats.txt** A table with basic run statistics, such as a breakdown of the runtime for each step in GraftM, total number of reads detected and extent of 18S contamination detected. If anything would be useful to you to add to this table, please request it via the GitHub page (https://github.com/geronimp/graftM) 
 
-### **_Nucleotide pipeline:_**
-###my_reads_count_table.txt
-A tally of reads for each lineage detected within your sample
-###my_reads_coverage_table.txt	
-The average coverage of each lineage detected of the HMM, based off the average length of each read
-###my_reads_relative_table.txt	
-The read counts in the above count table, normalised by total reads detected
-###my_reads_hits.fa
-Reads that were detected as hits at the search phase of GraftM
-###my_reads_hits.fa
-The reads above, aligned to the HMM used for searching
+In each of the sub-directories, the following will be provided:
 
-###my_reads_placements.jplace
-A .jplace file produced by pplacer in Phase II of graftM. This file may be used for further analysis, such as the visualisation of placements, or running edge PCAs with guppy.
-###my_reads_placements.guppy
-A tabulated format of the placements in the .jplace file.
+* **my_reads_count_table.txt** A tally of reads for each lineage detected within your sample
 
-### **_Protein pipeline_** 
+* **my_reads_coverage_table.txt** The average coverage of each lineage detected of the HMM, based off the average length of each read
 
-will provide the above, with the addition of:
-###my_reads_orf.fa	
-The ORFs of each nucleotide sequence detected (found in my_reads_hits.fa)
-###my_reads.aln.fa
-If the protein pipeline was run, this file will contain the aligned ORFs only.
+* **my_reads_relative_table.txt** The read counts in the above count table, normalised by total reads detected
+
+* **my_reads_hits.fa** Reads that were detected as hits at the search phase of GraftM
+
+* **my_reads_hits.aln.fa** The reads above, aligned to the HMM used for searching
+
+* **my_reads_placements.jplace** A .jplace file produced by pplacer in Phase II of graftM. This file may be used for further analysis, such as the visualisation of placements, or running edge PCAs with guppy.
+
+* **my_reads_placements.guppy** A tabulated format of the placements in the .jplace file.
+
+* **my_reads_orf.fa** The ORFs of each nucleotide sequence detected (found in my_reads_hits.fa, _protein pipeline only_)
+
+* **my_reads.aln.fa** If the protein pipeline was run, this file will contain the aligned ORFs only.
 
 # manage
 This simple utility is, as of the moment, simple a subcommand that allows you to extract the sequences that were assigned to a lineage by GraftM. Say, you’re interested in Betaproteobacteria and you wanted all the the sequences that were classified within this class.  You would need to run the following program to retrieve the reads corresponding to this lineage:
