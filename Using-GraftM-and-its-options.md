@@ -17,7 +17,7 @@ Here you can specify the number of threads used.
 ###--placements_cutoff
 This flag allows you to change the likelihood cutoff for phylogenetic placement of reads (0 – 1). It should be mentioned that while using a likelihood cutoff below the default (0.75) may yield more resolved taxonomic placement, too much confidence should not be placed in these results.
 ###--graftm_package
-This is the GraftM package containing the HMM, reference package (explained in section XXX).	
+This is the GraftM package containing the HMM, reference package.
 ###--force
 Use this flag if you wish to overwrite a previous run with the same name.  
 ###--input_sequence_type
