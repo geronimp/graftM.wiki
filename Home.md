@@ -6,7 +6,8 @@ If you just want to know how to get a basic run going, an [impatient peoples](ht
 ##Installation of GraftM
 Currently you can pip install GraftM and its _python dependencies_ only. However, to run GraftM relies on a few other dependencies:
 
-* [OrfM](http://biopython.org/wiki/Main_Page)
+* [OrfM](https://github.com/wwood/OrfM)
+* [BioPython](http://biopython.org/wiki/Main_Page)
 * [hmmer](http://hmmer.janelia.org/)
 * [fxtract](https://github.com/ctSkennerton/fxtract)
 * [pplacer](http://matsen.fhcrc.org/pplacer/)
