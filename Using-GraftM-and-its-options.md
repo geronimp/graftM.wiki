@@ -23,7 +23,7 @@ Use this flag if you wish to overwrite a previous run with the same name.
 ###--input_sequence_type
 Specify if you are providing protein or nucleotide sequence data. If this flag is not provided, graftM will attempt to auto predict the sequence type. In the off chance that GraftM mis-interprets a file, you may overwrite this prediction with this flag.
 ###--hmm_file 
-This flag is to specify the HMM used to search the data with - _note you cannot change the HMM that is used to align the sequences. This is because alignments **must** match the alignment length of the sequences used in the tree for the placement step_
+This flag is to specify the HMM used to search the data with - _note you cannot change the HMM that is used to align the sequences. This is because alignments **must** match the alignment length of the sequences used in the placement tree, otherwise the placement step will fail_
 ###--euk_hmm_file
 Use this flag to specify the HMM that is used in the Eukaryotic contamination screen
 ###--search_only
