@@ -22,10 +22,12 @@ This is the GraftM package containing the HMM, reference package.
 Use this flag if you wish to overwrite a previous run with the same name.  
 ###--input_sequence_type
 Specify if you are providing protein or nucleotide sequence data. If this flag is not provided, graftM will attempt to auto predict the sequence type. In the off chance that GraftM mis-interprets a file, you may overwrite this prediction with this flag.
-###--search_and_align_only
-Use this flag to stop before the alignment, and after the search and alignment step. This will provide hits from the Phase I of GraftM, both unaligned and aligned to the HMM. 
+###--hmm_file 
+This flag is to specify the HMM used to search the data with - _note you cannot change the HMM that is used to align the sequences. This is because alignments **must** match the alignment length of the sequences used in the tree for the placement step_
+###--euk_hmm_file
+Use this flag to specify the HMM that is used in the Eukaryotic contamination screen
 ###--search_only
-Use this flag to stop after the search step, yielding unaligned sequences that were found in Phase I of GraftM.
+Use this flag to stop before the placement, and after the search and alignment step. This will provide hits from the Phase I of GraftM, both unaligned and aligned to the HMM. 
 ###--check_total_euks
 Use this flag to run an 18S specific HMM on the sample, to provide an estimation of the eukaryote abundance in the sample. Note it will not classify the 18S reads found. 
 ###--output_directory
@@ -58,9 +60,9 @@ In each of the sub-directories, the following will be provided:
 
 * **my_reads_placements.guppy** A tabulated format of the placements in the .jplace file.
 
-* **my_reads_orf.fa** The ORFs of each nucleotide sequence detected (found in my_reads_hits.fa, _protein pipeline only_)
+* **my_reads_orf.fa** The ORFs of each nucleotide sequence detected (found in my_reads_hits.fa) - _protein pipeline only_
 
-* **my_reads.aln.fa** If the protein pipeline was run, this file will contain the aligned ORFs only.
+* **my_reads.aln.fa** If the protein pipeline was run, this file will contain the aligned ORFs only. - _protein pipeline only_
 
 # manage
 This simple utility is, as of the moment, simple a subcommand that allows you to extract the sequences that were assigned to a lineage by GraftM. Say, you’re interested in Betaproteobacteria and you wanted all the the sequences that were classified within this class.  You would need to run the following program to retrieve the reads corresponding to this lineage:
