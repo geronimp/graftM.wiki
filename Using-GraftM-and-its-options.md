@@ -82,3 +82,23 @@ You will have to supply the --file flag, so manage knows how to interpret this i
     $ graftM manage --seq methanogens.txt --file --profile <GRAFT_OUTPUT>
 
 Finally, if you wish to obtain the reads that were assigned at a given taxonomic rank, but for whatever reason, could not be classified at a lower rank (for example, reads that were assigned at the Betaproteobacteria level, and no lower) you can supply the --non_cumil flag, and the fasta file with just those reads will be written.
+
+#create
+GraftM create is a sub-command that allows you to construct your very own GraftM packages. At the moment, it requires you have some sort of taxonomy for the input sequences in the following format:
+
+ID  <tab>  taxonomy_string
+##Running options:
+###--sequences
+Here are your unaligned sequences that you wish to build your 
+###--alignment 
+Here is an aligned version of the **--sequences**. These are provided if you with to have a HMM created manually from these sequences. You may provide your own HMM of you wish, and ignore this flag. graftM create will not align sequences for you, as it is best for the user to use an alignment of the sequence that the user trusts.
+###--taxonomy
+A taxonomic description of each sequence file provided to the **--sequences** flag
+###--hmm
+A HMM used to align each sequence. This HMM will also be compiled into the resulting gpkg and will act as the HMM used for searching.
+###--tree
+If you would like to add your own, pre-built tree, provide it to this flag. You will be required to also provide aligned sequences and a HMM.
+###--log
+A log file for when the tree above was created 
+###--output
+What you would like your output refpkg to be named.
