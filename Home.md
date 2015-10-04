@@ -16,3 +16,4 @@ However, GraftM relies on a few other non-python dependencies:
 * [fxtract](https://github.com/ctSkennerton/fxtract)
 * [pplacer](http://matsen.fhcrc.org/pplacer/)
 * [krona](http://sourceforge.net/p/krona/home/krona/)
+* [mafft](http://mafft.cbrc.jp/alignment/software/)
