@@ -104,12 +104,26 @@ GraftM create is a sub-command that allows you to construct and update your very
 
 ID  <tab>  taxonomy_rank1; taxonomy_rank2; etc...
 
-##Running options:
-* **--sequences** Sequences (unaligned) with which to create the GraftM package
-* **--alignment** Here is an aligned version of the **--sequences**. These are provided if you with to have a HMM created manually from these sequences. You may provide your own HMM of you wish, and ignore this flag. graftM create will not align sequences for you, as it is best for the user to use an alignment of the sequence that the user trusts.
+#####Common options:
 * **--taxonomy** A taxonomic description of each sequence file provided to the **--sequences** flag
-* **--hmm** A HMM used to align each sequence. This HMM will also be compiled into the resulting gpkg and will act as the HMM used for searching.
+* **--alignment** Here is an aligned version of the **--sequences**. These are provided if you with to have a HMM created manually from these sequences. You may provide your own HMM of you wish, and ignore this flag. graftM create will not align sequences for you, as it is best for the user to use an alignment of the sequence that the user trusts.
+* **--sequences** Sequences (unaligned) with which to create the GraftM package
 * **--rerooted_tree** If you would like to add your own, pre-built tree, provide it to this flag. You will be required to also provide aligned sequences and a HMM.
-* **--rerooted_annotated_tree**
+
+#####Lesser options:
+* **--rerooted_annotated_tree** You can provide your own tree that has been decorated using this flag. The annotation on this tree will be used to create the GraftM package, so no --taxonomy flag is required
+* **--hmm** A HMM used to align each sequence. This HMM will also be compiled into the resulting gpkg and will act as the HMM used for searching.
+* **--dereplication_level** Taxonomic rank at which sequences will be dereplicated (removed from the search HMM). 
+* **--search_hmm_files** Space separated list of paths to HMM files which will be compiled into the GraftM package.
+* **--min_aligned_percent** When filtering out poorly aligned sequences, this cutoff is used as the minimum number of bases aligned to the HMM to be considered as well aligned (If not sequences will be removed and the HMM re-built). 
+* **--output** What you would like your output gpkg to be named.
+* **--tree_log** Log file corresponding to the --rerooted_tree or --rerooted_decorated_tree that was provided (not required, but if you have one handy GraftM create run a little faster)
+* **--taxtastic_taxonomy** Taxtastic formatted taxonomy file corresponding to the sequences within the tree (A seqinfo file is also required when using this flag)
+* **--taxtastic_seqinfo** Taxtastic formatted seqinfo file corresponding to the sequences within the tree
+* **--force** Use this flag if you wish to overwrite a previous run with the same name.  
+* **--threads** Number of threads to use when aligning (mafft) and building the tree (FastTreeMP)
+* **--graftm_package** Providing a previously created GraftM package to this flag will trigger the "update" pipeline. When this pipeline is run, the sequences provided to the --sequences flag will be added to the sequences from the old graftM package. The alignment, tree, and search and align HMMs will also be re-created.  
+
+#####Logging options
+* **--verbosity** 1 - 5, 1 being silent, 5 being noisy indeed.
 * **--log** A log file for when the tree above was created 
-* **--output** What you would like your output refpkg to be named.
