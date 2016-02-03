@@ -1,4 +1,4 @@
-# GraftM 
+![](https://github.com/Ecogenomics/logos/blob/master/M_logos/pngs/graftm_logo.png)
 _Joel A. Boyd, Ben J. Woodcroft_
 
 ##Introduction
@@ -30,3 +30,12 @@ Stable versions of GraftM are available on pip:
 ```
 pip install GraftM
 ```
+
+![](https://github.com/Ecogenomics/logos/blob/master/M_logos/pngs/mtools_logo.png)
+GraftM is part of the M-tools suite. Please check out our other tools:
+* [GroopM](https://github.com/Ecogenomics/GroopM)
+* [CheckM](https://github.com/Ecogenomics/CheckM)
+* [RefineM](https://github.com/dparks1134/RefineM)
+* [BamM](https://github.com/minillinim/BamM)
+* [OrfM](https://github.com/wwood/OrfM)
+* [FinishM](https://github.com/wwood/finishm)
