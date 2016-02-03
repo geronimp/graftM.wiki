@@ -9,6 +9,12 @@ GraftM is a tool for rapid, phylogenetically informed gene-centric analysis of s
 * Gzipped or uncompressed files
 * FASTA or FASTQ formats
 
+## Why use GraftM?
+* **GraftM is flexible.** It accepts any type of sequence data in FASTA or FASTQ format.
+* **GraftM is user friendly.** It provides a range of detailed run-time options so you can run GraftM they way you wish to.
+* **GraftM packages.** GraftM runs with modular gene packages that can be annotated the way you like. GraftM packages allow you to customise the phylogenetic analysis of your data.  
+* **Phylogenetically informed annotation.** Provides a different perspective for community profiling, independent of pair-wise comparison techniques.
+
 ## About
 * [GraftM overview](https://github.com/geronimp/graftM/wiki/Introduction-to-the-way-GraftM-works) - How does GraftM work?
 * [Creating GraftM packages](https://github.com/geronimp/graftM/wiki/GraftM-Packages) - What are they? How are they created?
@@ -32,7 +38,7 @@ pip install GraftM
 ```
 
 ![](https://github.com/Ecogenomics/logos/blob/master/M_logos/pngs/mtools_logo.png)
-GraftM is part of the M-tools suite. Please check out our other tools:
+**GraftM is part of the M-tools suite. Please check out our other tools:**
 * [GroopM](https://github.com/Ecogenomics/GroopM)
 * [CheckM](https://github.com/Ecogenomics/CheckM)
 * [RefineM](https://github.com/dparks1134/RefineM)
