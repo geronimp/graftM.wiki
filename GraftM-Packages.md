@@ -8,3 +8,4 @@ GraftM create requires a GraftM package to run. GraftM packages store taxonomy, 
 * If it is a protein, a DIAMOND database will also be included in the package. 
 
 # How do I create my own GraftM pacakge?
+Custom GraftM packages can be created using the utility [GraftM create](https://github.com/geronimp/graftM/wiki/GraftM-create)
