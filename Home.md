@@ -36,6 +36,8 @@ Stable versions of GraftM are available on pip:
 ```
 pip install GraftM
 ```
+## Citing GraftM
+If you find GraftM useful, please cite the git repository (https://github.com/geronimp/graftM)
 
 ![](https://github.com/Ecogenomics/logos/blob/master/M_logos/pngs/mtools_logo.png)
 **GraftM is part of the M-tools suite. Please check out our other tools:**
