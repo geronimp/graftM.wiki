@@ -1,22 +1,32 @@
 # GraftM 
 _Joel A. Boyd, Ben J. Woodcroft_
 
-GraftM is software for rapid, gene-centric analysis of sequence data. GraftM was initially targeted toward the analysis of short sequence data (100 - 200 bp) but can be applied to assemblies, metatranscriptomes, and metaproteomes as well.
+##Introduction
+GraftM is a tool for rapid, phylogenetically informed gene-centric analysis of sequence data. GraftM can be applied to:
+* Metagenomes, metatranscriptomes, metaproteomes
+* Assemblies, population, isolate or single cell genomes
+* Amino acid or nucleic acid sequences
+* Gzipped or uncompressed files
+* FASTA or FASTQ formats
 
-If you just want to know how to get a basic run going, an [impatient peoples](https://github.com/geronimp/graftM/wiki/For-impatient-peoples) guide is where you want to go. If you're totally new to GraftM, you may be interested in an [introduction to the way GraftM works](https://github.com/geronimp/graftM/wiki/Introduction-to-the-way-GraftM-works) or a little info on [GraftM Packages](https://github.com/geronimp/graftM/wiki/GraftM-Packages). But for a real how-to guide on GraftM and its options, go to [Using GraftM and its options](https://github.com/geronimp/graftM/wiki/Using-GraftM-and-its-options). When you plan on taking a look at the data, it may be worth reading [these notes on further analysis](https://github.com/geronimp/graftM/wiki/A-note-on-read-counts-and-further-analysis).
+## About
+* [GraftM overview](https://github.com/geronimp/graftM/wiki/Introduction-to-the-way-GraftM-works) - How does GraftM work?
+* [Creating GraftM packages](https://github.com/geronimp/graftM/wiki/GraftM-Packages) - What are they? How are they created?
+* [Using GraftM](https://github.com/geronimp/graftM/wiki/Using-GraftM-and-its-options) - How do I use GraftM?
+* [Support](https://groups.google.com/forum/?hl=en#!forum/supportm) - Questions? Bug reports? Tell us here.
+* [Citing](https://github.com/geronimp/graftM/wiki/Citing-GraftM) - How do I cite GraftM?
 
-You may also be interested in creating their own GraftM packages. This can be managed using [graftM create](https://github.com/geronimp/graftM/wiki/graftM-create).
+## Install
+GraftM relies on a number of non-python dependencies, all of which must be installed to run :
+* [OrfM v. >= 0.2.0](https://github.com/wwood/OrfM)
+* [HMMer v. >= 3.1b1](http://hmmer.janelia.org/)
+* [fxtract](https://github.com/ctSkennerton/fxtract)
+* [pplacer v. >= 2.6.32](http://matsen.fhcrc.org/pplacer/)
+* [Krona v. >= 2.4](http://sourceforge.net/p/krona/home/krona/)
+* [MAFFT v. >= 7.22](http://mafft.cbrc.jp/)
+* [DIAMOND v. >= 0.7.9](https://github.com/bbuchfink/diamond)
 
-**Installation of GraftM**
-
-To install GraftM:
+Stable versions of GraftM are available on pip:
 ```
 pip install GraftM
 ```
-However, GraftM relies on a few other non-python dependencies:
-* [OrfM](https://github.com/wwood/OrfM)
-* [hmmer](http://hmmer.janelia.org/)
-* [fxtract](https://github.com/ctSkennerton/fxtract)
-* [pplacer](http://matsen.fhcrc.org/pplacer/)
-* [krona](http://sourceforge.net/p/krona/home/krona/)
-* [mafft](http://mafft.cbrc.jp/alignment/software/)
