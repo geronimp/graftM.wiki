@@ -1,3 +1,10 @@
-GraftM requires what is called a GraftM package to run. GraftM packages essentially contain two things. The first is a HMM that is used in Phase I, and the second is a reference package (refpkg) containing a phylogenetic tree that is used by pplacer in the placement step. The taxonomy within each of these trees have been curated based off an in-house genome tree database. All taxonomy follows the GreenGenes format. In the case of 16S rRNA, the HMM and the tree were built from the GreenGenes database clustered at the 97% level. The tree was also curated using green genes taxonomy. 
-###Eukaryotes
-It should be noted that at the moment, GraftM does not have any package corresponding to Eukaryotic 18S. This is because any type of taxonomy scheme available, has no consistent taxonomic rank information, which is essential in the annotation of a phylogenetic tree. Some regions are known to be conserved between Eukaryotic 18S and the 16S of Prokaryotes. This means some 18S will likely be picked up in the search phase of GraftM if you have Eukaryotes in your sample. GraftM will do the best it can to filter out these 18S reads with a Eukaryote specific HMM. 
+# What are GraftM packages?
+GraftM create requires a GraftM package to run. GraftM packages store taxonomy, databases and run-parameters that tell GraftM create how process data. Each package represents a single gene, or very closely related genes and should contain:
+* One or more Hidden Markov Models (HMMs) for searching sequence data.
+* One HMM for aligning sequences.
+* A 'refpkg' containing a phylogenetic tree that can be used with pplacer.
+* Unaligned sequences used to construct the phylogenetic tree in the refpkg.
+* A CONTENTS.json file which contain various run-time parameters.
+* If it is a protein, a DIAMOND database will also be included in the package. 
+
+# How do I create my own GraftM pacakge?
