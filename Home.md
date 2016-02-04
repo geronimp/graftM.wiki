@@ -20,7 +20,6 @@ GraftM is a tool for rapid, phylogenetically informed gene-centric analysis of s
 * [GraftM packages](https://github.com/geronimp/graftM/wiki/GraftM-Packages) - What are they? How are they created?
 * [Using GraftM](https://github.com/geronimp/graftM/wiki/Using-GraftM-and-its-options) - How do I use GraftM?
 * [Support](https://groups.google.com/forum/?hl=en#!forum/supportm) - Questions? Bug reports? Tell us here.
-* [Citing](https://github.com/geronimp/graftM/wiki/Citing-GraftM) - How do I cite GraftM?
 
 ## Install
 GraftM relies on a number of non-python dependencies, all of which must be installed to run :
