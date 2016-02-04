@@ -1,14 +1,15 @@
 ![](https://github.com/Ecogenomics/logos/blob/master/M_logos/pngs/graftm_logo.png)
 _Joel A. Boyd, Ben J. Woodcroft_
-
-##Introduction
-GraftM is a tool for rapid, phylogenetically informed gene-centric analysis of sequence data. GraftM can be applied to:
+## What is GraftM?
+GraftM is a tool for rapid, phylogenetically informed gene-centric analysis of sequence data. The main use of GraftM is as a meta-omic analysis pipeline that can rapidly generate community profiles by searching for and classifying gene families specified by the user. Basically, GraftM can be split into two phases. The first is the identification of reads of interest using Hidden Markov Models (HMMs), and the second phase is the placement of these reads into phylogenetic trees. The classification of sequences by GraftM is independent of traditional pairwise sequence comparison techniques, and provides a unique phylogenetic perspective to gene-centric community analysis. 
+ GraftM can be applied to:
 * Metagenomes, metatranscriptomes, metaproteomes
 * Assemblies, population, isolate or single cell genomes
 * Amino acid or nucleic acid sequences
 * Gzipped or uncompressed files
 * FASTA or FASTQ formats
 
+ 
 ## Why use GraftM?
 * **GraftM is flexible.** It accepts any type of sequence data in FASTA or FASTQ format.
 * **GraftM is user friendly.** It provides a range of detailed run-time options so you can run GraftM they way you wish to.
