@@ -17,7 +17,6 @@ GraftM is a tool for rapid, phylogenetically informed gene-centric analysis of s
 * **Phylogenetically informed annotation.** Provides a different perspective for community profiling, independent of pair-wise comparison techniques.
 
 ## About
-* [GraftM overview](https://github.com/geronimp/graftM/wiki/Introduction-to-the-way-GraftM-works) - How does GraftM work?
 * [GraftM packages](https://github.com/geronimp/graftM/wiki/GraftM-Packages) - What are they? How are they created?
 * [Using GraftM](https://github.com/geronimp/graftM/wiki/Using-GraftM-and-its-options) - How do I use GraftM?
 * [Support](https://groups.google.com/forum/?hl=en#!forum/supportm) - Questions? Bug reports? Tell us here.
