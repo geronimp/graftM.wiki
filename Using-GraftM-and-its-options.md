@@ -71,38 +71,31 @@ _graft_ is the main analysis pipeline of GraftM. To run a GraftM package (gpkg) 
 * **--version** Return the version of the GraftM you are using.
 
 ##Outputs
-The output of GraftM will be a main directory containing sub-directories named after the input file (e.g. results from a file named my_reads.fq.gz will be placed in a sub-directory named my_reads). Unless a name was specified with --output_directory flag, this main directory will be named GraftM_proc. The contents of this main directory will be:
+The output of GraftM will be a main directory containing sub-directories named after the input file (e.g. results from a file named my_reads.fq.gz will be placed in a sub-directory named my_reads). Unless a name was specified with --output_directory flag, this main directory will be named `GraftM_output`. The contents of this main directory will be:
 
-* **command_log.txt** This will contain a record of all the commands run by GraftM on the command line.
+* **basic_stats.txt** A breakdown of the time taken to process each sample. Also reports the number of reads detected, including 18S rRNA if the `--euk_check` flag was selected. If you find something would be useful to you to add to this table, please request it via the [GraftM issues page](https://github.com/geronimp/graftM/issues) 
+* **combined_alignment.aln.fa** The alignment of all sequences from all samples used by pplacer for phylogenetic placement. 
+* **combined_count_table.txt** A tab separated table formatted similar to an OTU table. First column is the OTU id, second column is the number of reads and third column is the classification.
+* **graftm.biom** A .biom version of the `combined_count_table.txt`
+* **krona.html** A [krona plot](https://github.com/marbl/Krona/wiki) providing a graphic presentation of your community structure, as determined by GraftM with the marker gene used. 
+* **search_otu_table.txt** The number of hits per HMM used by GraftM in the searching step. First column is the name of the HMM, the second column is the count of reads.
 
-* **krona.html** A krona plot (Ondov et al. 2011) providing a graphic presentation of your community structure, as determined by GraftM with the marker gene used. 
+In each of the sample sub-directories, the following will be provided:
 
-* **basic_stats.txt** A table with basic run statistics, such as a breakdown of the runtime for each step in GraftM, total number of reads detected and extent of 18S contamination detected. If anything would be useful to you to add to this table, please request it via the GitHub page (https://github.com/geronimp/graftM) 
-
-In each of the sub-directories, the following will be provided:
-
-* **my_reads_count_table.txt** A tally of reads for each lineage detected within your sample
-
-* **my_reads_coverage_table.txt** The average coverage of each lineage detected of the HMM, based off the average length of each read
-
-* **my_reads_relative_table.txt** The read counts in the above count table, normalised by total reads detected
-
-* **my_reads_hits.fa** Reads that were detected as hits at the search phase of GraftM
-
-* **my_reads_hits.aln.fa** The reads above, aligned to the HMM used for searching
-
-* **my_reads_placements.jplace** A .jplace file produced by pplacer in Phase II of GraftM. This file may be used for further analysis, such as the visualisation of placements, or running edge PCAs with guppy.
-
-* **my_reads_placements.guppy** A tabulated format of the placements in the .jplace file.
-
-* **my_reads_orf.fa** The ORFs of each nucleotide sequence detected (found in my_reads_hits.fa) - _protein pipeline only_
-
-* **my_reads.aln.fa** If the protein pipeline was run, this file will contain the aligned ORFs only. - _protein pipeline only_
+* **placements.jplace** A .jplace file produced by pplacer in Phase II of GraftM. This file may be used for further analysis, such as the visualisation of placements, or running edge PCAs with guppy.
+* **my_reads_clustered.fa** A FASTA file containing the representatives of the 100% clustering that GraftM uses before phylogenetic placement (to remove redundant workload for pplacer)
+* **my_reads_hits.aln.fa** The full set of aligned sequences detected within the sample.
+* **my_reads_hits.fa** The full set of unaligned sequences detected within the sample.
+* **my_reads.hmmout.csv** The output of hmmsearch or nhmmer, depending on whether gene family being searched for is in nucleic acid or amino acid format.
+* **my_reads_read_tax.tsv** breakdown of the classifications, one line per read. First column is the read name, second column is the classification.
 
 #create
-GraftM create is a sub-command that allows you to construct and update your very own GraftM packages. At the moment, it requires you have some sort of taxonomy for the input sequences in the following format:
-
-ID  <tab>  taxonomy_rank1; taxonomy_rank2; etc...
+GraftM create is a sub-command that allows you to construct and update your very own GraftM packages. At the moment, it requires you have some sort of taxonomic or functional classification for the input sequences, one entry per line, and tab separated. As follows:
+```
+296752  k__Bacteria; p__Spirochaetes; c__Spirochaetes; o__Spirochaetales; f__Spirochaetaceae; g__Treponema; s__
+1963518 k__Bacteria; p__Proteobacteria; c__Gammaproteobacteria; o__Enterobacteriales; f__Enterobacteriaceae; g__; s__
+201026  k__Bacteria; p__Planctomycetes; c__Planctomycetia; o__Pirellulales; f__Pirellulaceae; g__; s__
+```
 
 #####Common options:
 * **--taxonomy** A taxonomic description of each sequence file provided to the **--sequences** flag
