@@ -18,7 +18,7 @@ GraftM has several subcommands:
 # graft
 _graft_ is the main analysis pipeline of GraftM. To run a GraftM package (gpkg) is required. This contains HMMs for searching, and aligning sequences, tree for their placement and other related files. Input sequence data may be provided in fasta (.fa) or fastq format, either gzipped (.fq.gz) or uncompressed. Protein or nucleotide sequence may be provided. Multiple datasets may be used in one run, just space separate the files as in the following usage example:
     
-    $ GraftM graft --forward reads1.fa reads2.fa --graftM_package mcrA.gpkg 
+    $ GraftM graft --forward reads1.fa reads2.fa --graftm_package mcrA.gpkg 
 
 ##### Input options	
 * **--forward** The path to the reads you wish to run through GraftM, either in fasta (.fa) or fastq, gzipped format (.fq.gz). If you would like to run multiple samples at once, GraftM can handle this. Just provide it with a space separated list of the file paths.
